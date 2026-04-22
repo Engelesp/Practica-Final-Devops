@@ -3,18 +3,22 @@ const app = require('./app');
 
 describe('API Hola Mundo', () => {
 
-  test('GET / retorna Hola Mundo con status 200', async () => {
+  test('GET / retorna status 200', async () => {
     const res = await request(app).get('/');
     expect(res.statusCode).toBe(200);
-    expect(res.body.message).toBe('Hola Mundo!');
   });
 
-  test('GET / retorna timestamp válido', async () => {
+  test('GET / retorna HTML (content-type text/html)', async () => {
     const res = await request(app).get('/');
-    expect(res.body.timestamp).toBeDefined();
+    expect(res.headers['content-type']).toMatch(/html/);
   });
 
-  test('GET /health retorna healthy', async () => {
+  test('GET / el HTML contiene "Hola Mundo"', async () => {
+    const res = await request(app).get('/');
+    expect(res.text).toContain('Hola Mundo');
+  });
+
+  test('GET /health retorna status healthy', async () => {
     const res = await request(app).get('/health');
     expect(res.statusCode).toBe(200);
     expect(res.body.status).toBe('healthy');
